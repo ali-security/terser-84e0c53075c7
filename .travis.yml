@@ -6,6 +6,14 @@ cache:
   directories:
     - node_modules
 
+script:
+  - npm test
+  - echo "SKIP REPORT - 4 pending mocha tests, all disabled upstream with it.skip in the source tree"
+  - echo "SKIPPED test/mocha/arrow.js 'Should not accept spread tokens on non-last parameters or without arguments parentheses' - upstream it.skip"
+  - echo "SKIPPED test/mocha/minify.js 'Should avoid mangled names in cache' - upstream it.skip"
+  - echo "SKIPPED test/mocha/minify.js 'Shouldn't mangle quoted properties' - upstream it.skip"
+  - echo "SKIPPED test/mocha/minify.js 'Should not mangle quoted property within dead code' - upstream it.skip"
+
 jobs:
   include:
     - name: Functional tests

@@ -1,0 +1,32 @@
+name: seal-build
+
+# Build-and-pack only: the test suite runs on Travis (.travis.yml).
+on:
+  workflow_dispatch: {}
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '14'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build and pack
+        # The published bundle is minified; rollup.config.js skips minification
+        # when CI is set, so clear it for the release build (`prepare` runs on pack).
+        env:
+          CI: ''
+        run: |
+          node --version
+          npm --version
+          npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terser-tgz
+          path: terser-4.8.1.tgz
+          if-no-files-found: error
